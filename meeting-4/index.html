@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ციფრული მარკეტინგი, შეხვედრა 4</title>
+<meta name="claude:search" content="Animated Georgian-language lesson deck about Meta Business Manager for a digital marketing course. Twelve slides with arrow-key navigation, a click-to-match game on the account structure, animated KPI visualizations, a KPI dictionary and a multiple-choice quiz. Bold purple, yellow and pink blocks with a square Georgian typeface.">
+<link rel="icon" href="data:,">
+<style>
+/* Plan: fixed 1280x720 stage scaled to the window; one visual world (purple ground, block cards); titles in Banner capitals, text in Banner. */
+@font-face{font-family:'Banner';src:url(fonts/bpg-banner.woff2) format('woff2')}
+@font-face{font-family:'BannerCaps';src:url(fonts/bpg-banner-caps.woff2) format('woff2')}
+:root{--purple:#5B3DF5;--yellow:#FFD84A;--pink:#FF8FB8;--ink:#1A1433;--white:#FFFFFF;--lav1:#E4DDFF;--lav2:#C6B8FF;--ok:#1E9E5A;--bad:#D6344B;--text:'Banner',system-ui,sans-serif;--caps:'BannerCaps','Banner',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--purple);color:var(--ink);font-family:var(--text)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;text-align:left}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center;background:var(--purple);overflow:hidden}
+.slide{position:absolute;inset:0;padding:44px 48px 68px;display:none;gap:24px}
+.slide.on{display:flex}
+.slide:not(.on){display:none!important}
+.col{display:flex;flex-direction:column;gap:24px;min-width:0}
+.card{border-radius:36px;padding:44px;min-width:0}
+.y{background:var(--yellow)}.w{background:var(--white)}.k{background:var(--ink);color:var(--white)}.p{background:var(--pink)}
+.cap{font-family:var(--caps);margin:0;line-height:1.1;text-wrap:balance;font-weight:400}
+.pill{align-self:flex-start;border-radius:999px;padding:10px 20px;font-size:18px;background:var(--yellow)}
+.on [data-a]{animation:rise .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*110ms + 80ms)}
+.on [data-a=r]{animation-name:fromright}.on [data-a=pop]{animation-name:pop}
+@keyframes rise{from{opacity:0;transform:translateY(36px) scale(.97)}}
+@keyframes fromright{from{opacity:0;transform:translateX(80px)}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.06)}}
+[data-step]{opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s cubic-bezier(.2,.8,.2,1)}
+[data-step].show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Title -->
+<style>
+#s1 h1{font-size:96px}
+#s1 .nav{flex:1;border-radius:36px;padding:28px 32px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;font-size:24px;transition:transform .2s}
+#s1 .nav:hover{transform:translateX(-8px)}
+#s1 .nav small{font-size:18px}
+.spin{position:absolute;right:56px;top:52px;width:86px;height:86px;animation:spin 14s linear infinite}
+.spin i{position:absolute;left:37px;top:0;width:12px;height:86px;border-radius:6px;background:var(--ink)}
+.spin i:nth-child(2){transform:rotate(60deg)}.spin i:nth-child(3){transform:rotate(120deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bob{position:absolute;right:170px;bottom:64px;width:54px;height:54px;border-radius:50%;background:var(--pink);animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-26px)}}
+</style>
+<section class="slide" id="s1">
+<div class="card y col" data-a style="flex:1;justify-content:space-between;position:relative;padding:52px">
+<div class="pill" style="background:var(--ink);color:var(--white)">შეხვედრა 4</div>
+<div class="spin" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bob" aria-hidden="true"></div>
+<h1 class="cap">ციფრული მარკეტინგი</h1>
+<div style="font-size:26px">Meta Business Manager</div>
+</div>
+<div class="col" style="width:340px">
+<button class="nav w" data-a="r" data-go="1"><small style="color:var(--purple)">01</small>ორგანული vs რეკლამა</button>
+<button class="nav k" data-a="r" data-go="2"><small style="color:var(--yellow)">02</small>Business Manager და სტრუქტურა</button>
+<button class="nav p" data-a="r" data-go="6"><small>03</small>KPI-ები</button>
+</div>
+</section>
+
+<!-- 2 · Organic vs ads -->
+<style>
+#s2 .card{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-around;padding:36px;position:relative}
+.more{cursor:pointer;transition:transform .2s}.more:hover{transform:translateY(-6px)}.more:focus-visible{outline:4px solid var(--yellow);outline-offset:4px}
+.plus2{position:absolute;right:26px;bottom:26px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:30px;line-height:1}
+#s2 h2{font-size:44px}
+#s2 svg{width:340px;height:374px;overflow:visible}
+.on .stem{transform-box:fill-box;transform-origin:bottom;animation:grow var(--t,1.6s) cubic-bezier(.3,.7,.3,1) both;animation-delay:.5s}
+@keyframes grow{from{transform:scaleY(0)}}
+.on .bloom{transform-box:fill-box;transform-origin:center;animation:pop .7s both,sway 3.5s ease-in-out infinite;animation-delay:var(--d,2s),calc(var(--d,2s) + .7s)}
+@keyframes sway{50%{transform:rotate(6deg)}}
+.on .coin{animation:drop .6s cubic-bezier(.3,.7,.4,1.4) both;animation-delay:var(--d)}
+@keyframes drop{from{opacity:0;transform:translateY(-120px)}}
+</style>
+<section class="slide col" id="s2">
+<div style="display:flex;align-items:center;gap:12px" data-a><div class="pill" style="align-self:center">01 · ორგანული vs რეკლამა</div><span style="flex:1"></span><button class="btn" data-open="cmp">შედარება</button><button class="btn" data-open="link" style="background:var(--pink)">კავშირი: Andromeda</button></div>
+<div style="display:flex;gap:24px;flex:1;min-height:0">
+<div class="card w more" data-a data-open="org" role="button" tabindex="0" aria-label="ორგანული შედეგები: დეტალურად"><i class="plus2" aria-hidden="true">+</i>
+<h2 class="cap">ორგანული შედეგები</h2>
+<svg viewBox="0 0 300 330" role="img" aria-label="ყვავილი ქოთანში, რომელიც ნელა იზრდება">
+<rect class="stem" x="145" y="110" width="10" height="130" rx="5" fill="#1E9E5A"/>
+<g class="bloom"><circle cx="150" cy="52" r="22" fill="#FF8FB8"/><circle cx="188" cy="74" r="22" fill="#FF8FB8"/><circle cx="188" cy="116" r="22" fill="#FF8FB8"/><circle cx="150" cy="138" r="22" fill="#FF8FB8"/><circle cx="112" cy="116" r="22" fill="#FF8FB8"/><circle cx="112" cy="74" r="22" fill="#FF8FB8"/><circle cx="150" cy="95" r="24" fill="#FFD84A"/></g>
+<path d="M88 236h124l-16 84h-92z" fill="#1A1433"/><rect x="78" y="222" width="144" height="22" rx="8" fill="#1A1433"/>
+</svg>
+</div>
+<div class="card k more" data-a data-open="paid" role="button" tabindex="0" aria-label="რეკლამა: დეტალურად"><i class="plus2" aria-hidden="true" style="background:var(--yellow);color:var(--ink)">+</i>
+<h2 class="cap">რეკლამა</h2>
+<svg viewBox="0 0 300 330" role="img" aria-label="ფულის ნიშანი ქოთანში, რომელიც სწრაფად იზრდება">
+<rect class="stem" style="--t:.5s" x="145" y="110" width="10" height="130" rx="5" fill="#1E9E5A"/>
+<g class="bloom" style="--d:.9s"><circle cx="150" cy="92" r="62" fill="#FFD84A"/><text x="150" y="118" text-anchor="middle" font-size="76" fill="#1A1433" font-family="Banner,sans-serif">$</text></g>
+<g fill="#FFD84A"><circle class="coin" style="--d:1.5s" cx="52" cy="200" r="14"/><circle class="coin" style="--d:1.7s" cx="250" cy="180" r="14"/><circle class="coin" style="--d:1.9s" cx="262" cy="232" r="10"/></g>
+<path d="M88 236h124l-16 84h-92z" fill="#5B3DF5"/><rect x="78" y="222" width="144" height="22" rx="8" fill="#5B3DF5"/>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- 3 · Definition -->
+<style>
+#s3 h2{font-size:46px}
+#s3 p{margin:0;font-size:24px;line-height:1.6}
+#s3 .b{flex:1;border-radius:36px;display:flex;align-items:center;justify-content:center;font-size:30px}
+#s3 .plus{align-self:center;font-size:34px;color:var(--white);line-height:.6}
+.on .ring{animation:ring 2.2s ease-out infinite;animation-delay:1.4s}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,216,74,.9)}100%{box-shadow:0 0 0 26px rgba(255,216,74,0)}}
+</style>
+<section class="slide" id="s3">
+<div class="card w col" data-a style="flex:1;justify-content:center">
+<div class="pill">02 · განმარტება</div>
+<h2 class="cap">რა არის Meta Business Manager?</h2>
+<p>Meta Business Manager (ადრე ცნობილი როგორც Facebook Business Manager) არის ინსტრუმენტი, რომელიც ბიზნესებს და მარკეტერებს საშუალებას აძლევს მართონ თავიანთი Facebook და Instagram-ის მარკეტინგული აქტივობები ერთ სივრცეში.</p>
+</div>
+<div class="col" style="width:300px;gap:14px">
+<div class="b p" data-a="r">Facebook</div>
+<div class="plus" data-a="pop" aria-hidden="true">+</div>
+<div class="b y" data-a="r">Instagram</div>
+<div class="plus" data-a="pop" aria-hidden="true">=</div>
+<div class="b k cap ring" data-a="pop">ერთი სივრცე</div>
+</div>
+</section>
+
+<!-- 4 · Structure, revealed level by level -->
+<style>
+#s4 h2{font-size:38px;color:var(--white)}
+.nest{border-radius:30px;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
+.nest .nest{border-radius:24px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:40px}
+.row b{font-weight:400;font-size:24px;display:flex;align-items:center;gap:12px}
+.row b i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.row span{font-size:18px;text-align:right}
+.hint{font-size:18px;color:var(--white);align-self:center}
+</style>
+<section class="slide col" id="s4" data-steps="5" data-start="1" style="justify-content:center">
+<div style="display:flex;align-items:center;gap:18px" data-a><div class="pill" style="align-self:center">02 · სტრუქტურა</div><h2 class="cap">Meta Business Manager სტრუქტურა</h2></div>
+<div class="nest w" data-step="1">
+<div class="row"><b><i>1</i>Business Portfolio (ბიზნეს პორტფოლიო)</b><span>ცენტრალური ჰაბი ყველა ბიზნეს აქტივისთვის</span></div>
+<div class="nest" style="background:var(--lav1)" data-step="2">
+<div class="row"><b><i>2</i>Ad Accounts (სარეკლამო ანგარიშები)</b><span>გადახდები, თანამშრომელთა წვდომის კონტროლი, ა.შ.</span></div>
+<div class="nest" style="background:var(--lav2)" data-step="3">
+<div class="row"><b><i>3</i>Campaigns (კამპანიები)</b><span>რეკლამირების მიზანი</span></div>
+<div class="nest y" data-step="4">
+<div class="row"><b><i>4</i>Ad Sets (რეკლამის ჯგუფები)</b><span>აუდიტორია და განთავსების ადგილი</span></div>
+<div class="nest k" data-step="5" style="padding:16px 20px">
+<div class="row"><b style="color:var(--yellow)"><i style="background:var(--yellow);color:var(--ink)">5</i>Ads (რეკლამები)</b><span>კრეატიული მასალა, რომელსაც ხედავს მომხმარებელი</span></div>
+</div></div></div></div></div>
+</section>
+
+<!-- 5 · Structure as a tree -->
+<style>
+#s5 h2{font-size:38px;color:var(--white)}
+#tree{width:1184px;height:500px}
+.on .ln{stroke-dasharray:1;animation:draw .5s ease-out both;animation-delay:var(--d)}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.on .nd{transform-box:fill-box;transform-origin:center;animation:pop .5s both;animation-delay:var(--d)}
+</style>
+<section class="slide col" id="s5">
+<div style="display:flex;align-items:center;gap:18px" data-a><div class="pill" style="align-self:center">02 · სტრუქტურა</div><h2 class="cap">ერთი პორტფოლიო, ბევრი რეკლამა</h2></div>
+<svg id="tree" viewBox="0 0 1184 500" role="img" aria-label="სქემა: ერთი Business Portfolio, მასში Ad Account, ოთხი Campaign, თითოში ორი Ad Set და თითო Ad Set-ში ორი Ad"></svg>
+</section>
+
+<!-- 6 · Interactive: match level to example -->
+<style>
+#s6 h2{font-size:38px;color:var(--white)}
+#s6 .sub{font-size:20px;color:var(--white)}
+.mcol{flex:1;display:flex;flex-direction:column;gap:12px;min-width:0}
+.mb{flex:1;border-radius:24px;padding:10px 22px;min-height:76px;background:var(--white);font-size:23px;line-height:1.3;display:flex;align-items:center;gap:14px;transition:transform .15s,background .3s,color .3s}
+.mb:hover:not(:disabled){transform:scale(1.015)}
+.mb small{font-size:17px;display:block}
+.mb .n{width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.mb.sel{background:var(--yellow);outline:4px solid var(--ink)}
+.mb.done{background:var(--ink);color:var(--white);cursor:default}
+.mb.done .n{background:var(--ok)}
+.mb.no{animation:shake .4s;background:var(--bad);color:var(--white)}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.bar{display:flex;align-items:center;gap:16px;color:var(--white);font-size:20px}
+.btn{border-radius:999px;padding:12px 24px;min-height:48px;background:var(--yellow);font-size:19px}
+.btn.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
+.conf{position:absolute;top:-20px;width:14px;height:14px;border-radius:3px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(780px) rotate(600deg);opacity:.2}}
+</style>
+<section class="slide col" id="s6" style="gap:14px">
+<div style="display:flex;align-items:center;gap:18px" data-a><div class="pill" style="align-self:center;background:var(--pink)">თამაში</div><h2 class="cap">დააკავშირე დონე და მაგალითი</h2></div>
+<div class="bar" data-a><span class="sub">მაგალითი: კაფე ბათუმში</span><span style="flex:1"></span><span id="mscore" aria-live="polite">0 / 5</span><button class="btn ghost" id="mreset">თავიდან</button></div>
+<div style="display:flex;gap:24px;flex:1;min-height:0" data-a>
+<div class="mcol" id="mlev"></div>
+<div class="mcol" id="mex"></div>
+</div>
+</section>
+
+<!-- 7 · KPI intro -->
+<style>
+#s7 .big{font-size:230px;line-height:.9;display:flex;gap:10px}
+.on #s7 .big span,#s7.on .big span{display:inline-block;animation:dropin .7s cubic-bezier(.3,.7,.4,1.5) both;animation-delay:calc(var(--k)*180ms + 200ms)}
+@keyframes dropin{from{opacity:0;transform:translateY(-140px) rotate(-12deg)}}
+#s7 .ex{font-size:30px;display:flex;gap:28px}
+#s7 .ex u{text-decoration:none;background:var(--ink);color:var(--yellow);padding:2px 10px;border-radius:8px;margin-right:2px}
+</style>
+<section class="slide" id="s7">
+<div class="card y col" data-a style="flex:1;justify-content:center;gap:36px;padding:52px">
+<div class="pill" style="background:var(--ink);color:var(--white)">03 · KPI-ები</div>
+<div class="big" aria-label="KPI"><span style="--k:0">K</span><span style="--k:1">P</span><span style="--k:2">I</span></div>
+<div class="ex"><span><u>K</u>ey</span><span><u>P</u>erformance</span><span><u>I</u>ndicator</span></div>
+</div>
+<div class="col" style="width:400px">
+<div class="card k col" data-a="r" style="flex:1;justify-content:center"><h2 class="cap" style="font-size:40px">ძირითადი შესრულების ინდიკატორი</h2></div>
+<div class="card p" data-a="r" style="font-size:22px;line-height:1.5">რიცხვი, რომლითაც ვზომავთ, მუშაობს თუ არა რეკლამა.</div>
+</div>
+</section>
+
+<!-- 8 · Reach, Impressions, Frequency -->
+<style>
+#s8 h2{font-size:38px;color:var(--white)}
+.people{display:flex;justify-content:space-around;align-items:flex-start;flex:1}
+.pers{display:flex;flex-direction:column;align-items:center;gap:10px;width:110px;opacity:.25;transition:opacity .3s}
+.pers.seen{opacity:1}
+.pers svg{width:96px;height:106px}
+.chip{width:88px;height:20px;border-radius:7px;background:var(--purple);animation:pop .3s both}
+.stat{flex:1;border-radius:28px;padding:14px 24px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.stat b{font-weight:400;font-size:20px}
+.stat .num{font-size:50px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:16.5px;line-height:1.35}
+</style>
+<section class="slide col" id="s8">
+<div style="display:flex;align-items:center;gap:18px" data-a><div class="pill" style="align-self:center">03 · KPI-ები</div><h2 class="cap">Reach, Impressions, Frequency</h2></div>
+<div style="display:flex;gap:24px;flex:1;min-height:0">
+<div class="card w col" data-a style="flex:1;padding:32px">
+<div style="display:flex;justify-content:space-between;align-items:center;font-size:19px"><span>მაგალითი: 5 ადამიანი, ერთი რეკლამა</span><button class="btn" id="replay8">თავიდან გაშვება</button></div>
+<div class="people" id="people"></div>
+<div style="font-size:18px;display:flex;align-items:center;gap:10px"><i style="width:40px;height:14px;border-radius:5px;background:var(--purple);display:inline-block"></i>ერთი ჩვენება (რეკლამა ერთხელ გამოჩნდა ეკრანზე)</div>
+</div>
+<div class="col" style="width:420px;gap:16px">
+<div class="stat y" data-a="r"><b>Reach</b><div class="num" id="nR">5</div><span>ადამიანების რაოდენობა, რომლებმაც რეკლამა ერთხელ მაინც ნახეს</span></div>
+<div class="stat p" data-a="r"><b>Impressions</b><div class="num" id="nI">15</div><span>რეკლამის ჩვენების საერთო რაოდენობა</span></div>
+<div class="stat k" data-a="r"><b style="color:var(--yellow)">Frequency</b><div class="num" id="nF">15 ÷ 5 = 3</div><span>Impressions ÷ Reach: საშუალოდ რამდენჯერ იხილა ერთმა მომხმარებელმა რეკლამა</span></div>
+</div>
+</div>
+</section>
+
+<!-- 9 · Clicks, CTR, CPC -->
+<style>
+#s9 h2{font-size:38px;color:var(--white)}
+.brow{display:flex;align-items:center;gap:16px;font-size:22px}
+.brow .lab{width:200px;flex:none}
+.brow .bar2{height:44px;border-radius:10px;background:var(--purple);flex:none}
+.on .bar2{animation:wid 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes wid{from{width:0}}
+.brow .val{font-variant-numeric:tabular-nums}
+.fun{display:flex;flex-direction:column;gap:6px}
+.fun .tr{flex:1;display:flex;justify-content:center;padding-right:216px}
+.fun .bar2{height:40px;border-radius:0;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font-style:normal;color:var(--white);font-variant-numeric:tabular-nums;clip-path:polygon(0 0,100% 0,calc(100% - var(--n)) 100%,var(--n) 100%)}
+.fx{flex:1;border-radius:28px;padding:24px 28px;display:flex;flex-direction:column;gap:8px;font-size:20px}
+.fx .res{font-size:52px;line-height:1}
+</style>
+<section class="slide col" id="s9">
+<div style="display:flex;align-items:center;gap:18px" data-a><div class="pill" style="align-self:center">03 · KPI-ები</div><h2 class="cap">ჩვენებიდან კლიკამდე</h2></div>
+<div class="card w col" data-a style="padding:30px 36px;gap:16px">
+<div style="font-size:19px">მაგალითი: რეკლამაზე დაიხარჯა $60.</div>
+<div class="fun">
+<div class="brow"><span class="lab">Impressions</span><div class="tr"><i class="bar2" style="width:680px;--n:90px;--d:.4s">10,000</i></div></div>
+<div class="brow"><span class="lab">Clicks (all)</span><div class="tr"><i class="bar2" style="width:500px;--n:80px;--d:.8s;background:var(--pink);color:var(--ink)">300</i></div></div>
+<div class="brow"><span class="lab">Link clicks</span><div class="tr"><i class="bar2" style="width:340px;--n:70px;--d:1.2s;background:var(--ink)">120</i></div></div>
+<div class="brow"><span class="lab">Conversions</span><div class="tr"><i class="bar2" style="width:200px;--n:40px;--d:1.6s;background:var(--yellow);color:var(--ink)">12</i></div></div>
+</div>
+</div>
+<div style="display:flex;gap:24px;flex:1;min-height:0">
+<div class="fx y" data-a><span>CTR = Clicks ÷ Impressions × 100</span><span>300 ÷ 10,000 × 100</span><span class="res">3%</span><span>კლიკების პროცენტი ჩვენებებიდან</span></div>
+<div class="fx k" data-a><span style="color:var(--yellow)">CPC = დახარჯული თანხა ÷ Clicks</span><span>$60 ÷ 300</span><span class="res">$0.20</span><span>ერთი კლიკის საშუალო ხარჯი</span></div>
+</div>
+</section>
+
+<!-- 10 · KPI dictionary -->
+<style>
+#s10 h2{font-size:38px;color:var(--white)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{border-radius:999px;padding:10px 20px;min-height:46px;font-size:19px;background:transparent;color:var(--white);box-shadow:inset 0 0 0 2px var(--white)}
+.tab[aria-selected=true]{background:var(--yellow);color:var(--ink);box-shadow:none}
+#kgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0;align-content:start}
+.kc{border-radius:26px;padding:22px 26px;background:var(--white);display:flex;flex-direction:column;gap:8px;animation:rise .5s both;animation-delay:calc(var(--i)*80ms)}
+.kc b{font-weight:400;font-size:27px;line-height:1.2}
+.kc span{font-size:20px;line-height:1.5}
+.kc:nth-child(4n+2){background:var(--yellow)}.kc:nth-child(4n+3){background:var(--pink)}
+</style>
+<section class="slide col" id="s10" style="gap:16px">
+<div style="display:flex;align-items:center;gap:18px" data-a><div class="pill" style="align-self:center">03 · KPI-ები</div><h2 class="cap">KPI-ების ლექსიკონი</h2></div>
+<div class="tabs" role="tablist" id="ktabs" data-a></div>
+<div id="kgrid" role="tabpanel"></div>
+</section>
+
+<!-- 11 · Quiz -->
+<style>
+#s11 .start h2{font-size:150px;line-height:.95}
+#qbox{flex:1;display:flex;flex-direction:column;gap:18px;min-height:0}
+#qq{font-size:34px;line-height:1.35;margin:0;font-weight:400;text-wrap:balance}
+#qopts{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px;flex:1;min-height:0}
+.qo{border-radius:28px;padding:18px 28px;min-height:84px;background:var(--white);font-size:30px;line-height:1.3;transition:transform .15s}
+.qo:hover:not(:disabled){transform:scale(1.02)}
+.qo.good{background:var(--ok);color:var(--white)}
+.qo.wrong{background:var(--bad);color:var(--white);animation:shake .4s}
+.qo:disabled{cursor:default}
+#qexp{border-radius:24px;padding:18px 24px;background:var(--ink);color:var(--white);font-size:21px;line-height:1.5;min-height:74px}
+</style>
+<section class="slide col" id="s11">
+<div class="card y col start" id="qstart" data-a="pop" style="flex:1;align-items:center;justify-content:center;gap:28px;text-align:center">
+<h2 class="cap">Quiz time!</h2>
+<div style="font-size:24px">6 კითხვა KPI-ებზე</div>
+<button class="btn" id="qgo" style="background:var(--ink);color:var(--white);font-size:24px;padding:16px 36px">დაწყება</button>
+</div>
+<div id="qbox" hidden>
+<div class="bar"><div class="pill" style="align-self:center;background:var(--pink);color:var(--ink)" id="qnum">კითხვა 1 / 6</div><span style="flex:1"></span><span id="qscore" aria-live="polite">სწორი: 0</span></div>
+<div class="card w" style="padding:30px 36px"><h2 id="qq"></h2></div>
+<div id="qopts"></div>
+<div style="display:flex;gap:16px;align-items:stretch"><div id="qexp" style="flex:1" aria-live="polite"></div><button class="btn" id="qnext" style="align-self:center" hidden>შემდეგი კითხვა</button></div>
+</div>
+</section>
+
+<!-- 12 · Summary -->
+<style>
+#sum h2{font-size:38px;color:var(--white)}
+#sum .sc{flex:1;padding:30px;gap:14px}
+#sum .top{display:flex;align-items:center;gap:16px}
+#sum .cn{font-size:92px;line-height:1;font-variant-numeric:tabular-nums}
+#sum h3{font-size:24px}
+#sum svg{flex:1;min-height:0;width:100%;overflow:visible}
+#sum .ft{font-size:18px;line-height:1.5}
+.on .sx{transform-box:fill-box;transform-origin:center;animation:sx .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d)}
+@keyframes sx{from{transform:scaleX(0)}}
+</style>
+<section class="slide col" id="sum">
+<div style="display:flex;align-items:center;gap:18px" data-a><div class="pill" style="align-self:center;background:var(--pink)">შეჯამება</div><h2 class="cap">რა ვისწავლეთ დღეს</h2></div>
+<div style="display:flex;gap:24px;flex:1;min-height:0">
+<div class="card w col sc" data-a>
+<div class="top"><span class="cn" data-n="2" style="color:var(--purple)">2</span><h3 class="cap">გზა: ორგანული და რეკლამა</h3></div>
+<svg viewBox="0 0 300 200" aria-hidden="true">
+<rect class="stem" x="80" y="70" width="10" height="112" rx="5" fill="#1E9E5A"/>
+<g class="bloom"><circle cx="85" cy="50" r="32" fill="#FF8FB8"/><circle cx="85" cy="50" r="13" fill="#FFD84A"/></g>
+<rect class="stem" style="--t:.5s" x="210" y="70" width="10" height="112" rx="5" fill="#1E9E5A"/>
+<g class="bloom" style="--d:.9s"><circle cx="215" cy="50" r="36" fill="#FFD84A"/><text x="215" y="66" text-anchor="middle" font-size="46" fill="#1A1433" font-family="Banner,sans-serif">$</text></g>
+<rect x="0" y="180" width="300" height="10" rx="5" fill="#1A1433"/>
+</svg>
+<div class="ft">უფასო · დრო სჭირდება<br>ფასიანი · სწრაფი</div>
+</div>
+<div class="card k col sc" data-a>
+<div class="top"><span class="cn" data-n="5" style="color:var(--yellow)">5</span><h3 class="cap">დონე ერთმანეთის შიგნით</h3></div>
+<svg viewBox="0 0 300 200" aria-hidden="true">
+<rect class="nd" style="--d:.7s" x="10" y="8" width="280" height="184" rx="24" fill="#FFFFFF"/>
+<rect class="nd" style="--d:1s" x="34" y="28" width="232" height="144" rx="20" fill="#E4DDFF"/>
+<rect class="nd" style="--d:1.3s" x="58" y="48" width="184" height="104" rx="16" fill="#C6B8FF"/>
+<rect class="nd" style="--d:1.6s" x="82" y="68" width="136" height="64" rx="12" fill="#FFD84A"/>
+<rect class="nd" style="--d:1.9s" x="108" y="86" width="84" height="28" rx="8" fill="#5B3DF5"/>
+</svg>
+<div class="ft">Business Portfolio → Ad Account → Campaign → Ad Set → Ad</div>
+</div>
+<div class="card p col sc" data-a>
+<div class="top"><span class="cn" data-n="20">20</span><h3 class="cap">მაჩვენებელი ლექსიკონში</h3></div>
+<svg viewBox="0 0 300 200" aria-hidden="true">
+<rect class="sx" style="--d:.8s" x="10" y="10" width="280" height="38" rx="8" fill="#5B3DF5"/>
+<rect class="sx" style="--d:1.1s" x="45" y="57" width="210" height="38" rx="8" fill="#1A1433"/>
+<rect class="sx" style="--d:1.4s" x="80" y="104" width="140" height="38" rx="8" fill="#FFFFFF"/>
+<rect class="sx" style="--d:1.7s" x="110" y="151" width="80" height="38" rx="8" fill="#FFD84A"/>
+</svg>
+<div class="ft">Reach · Impressions · Frequency · CTR · CPC · ROAS</div>
+</div>
+</div>
+</section>
+
+<!-- 13 · Thanks -->
+<style>
+#s12 h2{font-size:170px}
+
+
+</style>
+<section class="slide" id="s12">
+<div class="card y col" data-a="pop" style="flex:1;justify-content:space-between;position:relative;padding:52px">
+<div class="pill" style="background:var(--ink);color:var(--white)">შეხვედრა 4</div>
+<div class="spin" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="bob" aria-hidden="true"></div>
+<h2 class="cap">მადლობა!</h2>
+<div style="display:flex;align-items:center;gap:28px"><div style="font-size:26px">ციფრული მარკეტინგი</div>
+<button class="btn" data-go="0" style="background:var(--ink);color:var(--white)">თავიდან დაწყება</button></div>
+</div>
+</section>
+
+
+<!-- Detail panel -->
+<style>
+#modal{position:absolute;inset:0;z-index:15;background:rgba(26,20,51,.72);display:flex;align-items:center;justify-content:center}
+#mbox{position:relative;width:1140px;max-height:640px;background:var(--white);border-radius:36px;padding:38px 46px;display:flex;flex-direction:column;gap:16px;animation:pop .35s both}
+#mbox h2{font-size:36px;padding-right:60px}
+#mclose{position:absolute;right:26px;top:26px;width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:22px}
+#mbody{display:flex;flex-direction:column;gap:16px;font-size:20px;line-height:1.45}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pc ul{list-style:none;margin:0;padding:22px 24px;border-radius:24px;display:flex;flex-direction:column;gap:12px;background:var(--lav1)}
+.pc li{display:flex;gap:12px;align-items:flex-start}
+.pc li i{flex:none;width:28px;height:28px;border-radius:50%;color:var(--white);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;line-height:1;margin-top:1px}
+.pc .pl i{background:var(--ok)}.pc .mi i{background:var(--bad)}
+.pc h3,.lk h3{margin:0 0 2px;font-weight:400;font-size:22px}
+.ct{display:grid;grid-template-columns:230px 1fr 1fr;border-radius:24px;overflow:hidden}
+.ct>*{padding:11px 18px;border-bottom:2px solid var(--white)}
+.ct .h{background:var(--ink);color:var(--white)}
+.ct .l{background:var(--lav2)}.ct .o{background:var(--lav1)}.ct .a{background:var(--yellow)}
+.lk{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:19px}
+.lk>div{border-radius:22px;padding:16px 20px;background:var(--lav1)}
+.lk .full{grid-column:1/3;background:var(--ink);color:var(--white)}
+.src{font-size:15px}
+</style>
+<div id="modal" hidden><div id="mbox" role="dialog" aria-modal="true" aria-labelledby="mtitle"><button id="mclose" aria-label="დახურვა">✕</button><h2 class="cap" id="mtitle"></h2><div id="mbody"></div></div></div>
+
+<!-- Hover definitions -->
+<style>
+.term{text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:5px;cursor:help}
+svg .term{text-decoration:none;cursor:help}
+#tip{position:absolute;z-index:20;width:max-content;max-width:440px;transform:translateX(-50%);background:var(--ink);color:var(--white);border-radius:18px;padding:14px 18px;font-size:19px;line-height:1.45;box-shadow:0 0 0 3px var(--yellow);pointer-events:none;opacity:0;transition:opacity .15s}
+#tip.show{opacity:1}
+#tip b{display:block;font-weight:400;color:var(--yellow);font-size:20px;margin-bottom:4px}
+</style>
+<div id="tip" role="tooltip"></div>
+<!-- Controls -->
+<style>
+#ctl{position:absolute;left:48px;right:48px;bottom:12px;display:flex;align-items:center;gap:12px;color:var(--white);font-size:17px}
+#ctl button{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:20px}
+#ctl button:disabled{opacity:.35;cursor:default}
+#prog{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.3);overflow:hidden}
+#prog i{display:block;height:100%;width:0;background:var(--yellow);transition:width .4s}
+</style>
+<div id="ctl">
+<button id="prev" aria-label="წინა სლაიდი">←</button>
+<span id="cnt" style="min-width:64px;text-align:center;font-variant-numeric:tabular-nums">1 / 12</span>
+<div id="prog" aria-hidden="true"><i></i></div>
+<button id="full" aria-label="მთელ ეკრანზე"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/></svg></button>
+<button id="next" aria-label="შემდეგი სლაიდი">→</button>
+</div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const stage=$('#stage'),slides=$$('.slide');
+let cur=0,step=0,timers=[];
+const later=(f,t)=>timers.push(setTimeout(f,t));
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',fit);fit();
+slides.forEach(s=>s.querySelectorAll('[data-a]').forEach((e,i)=>e.style.setProperty('--i',i)));
+
+const enter={};
+function show(i,keepStep){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  window.hideTip&&hideTip();window.closeModal&&closeModal();timers.forEach(clearTimeout);timers=[];
+  slides[cur].classList.remove('on');cur=i;const s=slides[cur];s.classList.add('on');
+  step=keepStep?+(s.dataset.steps||0):+(s.dataset.start||0);applySteps();
+  $('#cnt').textContent=(cur+1)+' / '+slides.length;
+  $('#prog i').style.width=((cur+1)/slides.length*100)+'%';
+  $('#prev').disabled=cur===0;$('#next').disabled=cur===slides.length-1&&step>=+(s.dataset.steps||0);
+  enter[s.id]&&enter[s.id]();
+}
+function applySteps(){const s=slides[cur];s.querySelectorAll('[data-step]').forEach(e=>e.classList.toggle('show',+e.dataset.step<=step));
+  const h=$('#hint4');if(h&&s.id==='s4')h.textContent=step<5?'დააჭირე → შემდეგი დონის გამოსაჩენად ('+step+' / 5)':'5 დონე: ზემოდან ქვემოთ თითოეული წინას შიგნით ზის';}
+function next(){const n=+(slides[cur].dataset.steps||0);if(step<n){step++;applySteps();$('#next').disabled=cur===slides.length-1&&step>=n}else show(cur+1)}
+function prev(){if(step>+(slides[cur].dataset.start||0)){step--;applySteps()}else show(cur-1,true)}
+$('#next').onclick=next;$('#prev').onclick=prev;
+$('#full').onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen())?.catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+  else if(e.key===' '&&!e.target.closest('button')){e.preventDefault();next()}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(d)>60)d<0?next():prev()},{passive:true});
+$$('[data-go]').forEach(b=>b.onclick=()=>show(+b.dataset.go));
+
+/* 5 · tree */
+(function(){
+  const C={1:['#FFFFFF','#1A1433'],2:['#E4DDFF','#1A1433'],3:['#C6B8FF','#1A1433'],4:['#FFD84A','#1A1433'],5:['#1A1433','#FFD84A']};
+  const cx=[380,606,832,1058],mid=719;let h='',d=0;
+  const node=(x,y,w,ht,l,t,dl,fs=18)=>`<g class="nd" style="--d:${dl}s"><rect x="${x-w/2}" y="${y}" width="${w}" height="${ht}" rx="${Math.min(16,ht/3)}" fill="${C[l][0]}"/>${t?`<text x="${x}" y="${y+ht/2+fs*.35}" text-anchor="middle" font-size="${fs}" fill="${C[l][1]}" font-family="Banner,sans-serif">${t}</text>`:''}</g>`;
+  const line=(p,dl)=>`<path class="ln" style="--d:${dl}s" pathLength="1" d="${p}" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  h+=line(`M${mid} 76V112`,.5);
+  cx.forEach(x=>{h+=line(`M${mid} 164V190H${x}V216`,1.0);
+    [-54,54].forEach(o=>{const sx=x+o;h+=line(`M${x} 268V292H${sx}V316`,1.6);
+      [-25,25].forEach(p=>{h+=line(`M${sx} 362V388H${sx+p}V412`,2.2)})})});
+  h+=node(mid,20,320,56,1,'Business Portfolio',.2,21)+node(mid,112,260,52,2,'Ad Account',.7,20);
+  cx.forEach((x,i)=>{h+=node(x,216,196,52,3,'Campaign '+(i+1),1.2+i*.08);
+    [-54,54].forEach(o=>{const sx=x+o;h+=node(sx,316,100,46,4,'Ad Set',1.8,16);
+      [-25,25].forEach(p=>{h+=node(sx+p,412,42,42,5,'Ad',2.4,14)})})});
+  const leg=[['Business Portfolio','ბიზნეს პორტფოლიო',48],['Ad Account','სარეკლამო ანგარიში',138],['Campaigns','კამპანიები',242],['Ad Sets','რეკლამის ჯგუფები',339],['Ads','რეკლამები',433]];
+  leg.forEach((g,i)=>{h+=`<g class="nd" style="--d:${.2+i*.55}s"><rect x="0" y="${g[2]-11}" width="22" height="22" rx="6" fill="${C[i+1][0]}" stroke="#fff" stroke-width="2"/><text x="34" y="${g[2]-2}" font-size="18" fill="#fff" font-family="Banner,sans-serif">${g[0]}</text><text x="34" y="${g[2]+19}" font-size="15" fill="#E4DDFF" font-family="Banner,sans-serif">${g[1]}</text></g>`});
+  h+=`<text x="${mid}" y="488" text-anchor="middle" font-size="17" fill="#fff" font-family="Banner,sans-serif">1 პორტფოლიო → 1 ანგარიში → 4 კამპანია → 8 ჯგუფი → 16 რეკლამა</text>`;
+  $('#tree').innerHTML=h;
+})();
+
+/* 6 · match game */
+(function(){
+  const L=[['Business Portfolio','ბიზნეს პორტფოლიო'],['Ad Account','სარეკლამო ანგარიში'],['Campaign','კამპანია'],['Ad Set','რეკლამის ჯგუფი'],['Ad','რეკლამა']];
+  const X=['კაფეს ყველა აქტივი ერთად: Facebook გვერდი, Instagram და სარეკლამო ანგარიში','ბარათი, საიდანაც რეკლამის თანხა იჭრება, და ვის აქვს მასზე წვდომა','მიზანი: მეტი შეტყობინება Messenger-ში','ვის და სად: ბათუმი, 18-35 წელი, Instagram Stories','ვიდეო ახალი მენიუთი და ტექსტი „გვეწვიე დღეს“'];
+  let selL=null,selX=null,done=0;
+  function build(){
+    done=0;selL=selX=null;$('#mscore').textContent='0 / 5';
+    $('#mlev').innerHTML=L.map((l,i)=>`<button class="mb" data-l="${i}"><span class="n">${i+1}</span><span>${l[0]}<small>${l[1]}</small></span></button>`).join('');
+    let order;do{order=[0,1,2,3,4].sort(()=>Math.random()-.5)}while(order.every((v,i)=>v===i));
+    $('#mex').innerHTML=order.map(i=>`<button class="mb" data-x="${i}"><span class="n" style="visibility:hidden">?</span><span>${X[i]}</span></button>`).join('');
+    $$('#mlev .mb').forEach(b=>b.onclick=()=>pick(b,'L'));$$('#mex .mb').forEach(b=>b.onclick=()=>pick(b,'X'));
+  }
+  function pick(b,k){
+    if(k==='L'){selL&&selL.classList.remove('sel');selL=b}else{selX&&selX.classList.remove('sel');selX=b}
+    b.classList.add('sel');
+    if(selL&&selX){const a=selL,c=selX;selL=selX=null;a.classList.remove('sel');c.classList.remove('sel');
+      if(a.dataset.l===c.dataset.x){[a,c].forEach(e=>{e.classList.add('done');e.disabled=true});
+        const n=c.querySelector('.n');n.textContent=+a.dataset.l+1;n.style.visibility='visible';
+        c.style.order=a.dataset.l;done++;$('#mscore').textContent=done+' / 5'+(done===5?' · ყველა სწორია!':'');if(done===5)confetti();}
+      else{[a,c].forEach(e=>{e.classList.add('no');setTimeout(()=>e.classList.remove('no'),450)})}}
+  }
+  function confetti(){const cols=['#FFD84A','#FF8FB8','#FFFFFF','#1A1433'];for(let i=0;i<40;i++){const e=document.createElement('i');e.className='conf';e.style.left=Math.random()*1280+'px';e.style.background=cols[i%4];e.style.animationDelay=Math.random()*.6+'s';stage.appendChild(e);setTimeout(()=>e.remove(),2600)}}
+  $('#mreset').onclick=build;build();
+})();
+
+/* 8 · reach demo */
+(function(){
+  const per=[5,1,3,4,2];
+  const box=$('#people');
+  box.innerHTML=per.map((n,i)=>`<div class="pers" id="pp${i}"><svg viewBox="0 0 72 80" aria-hidden="true"><circle cx="36" cy="22" r="18" fill="#1A1433"/><path d="M4 80c0-20 14-32 32-32s32 12 32 32z" fill="#1A1433"/></svg><div class="chips" style="display:flex;flex-direction:column;gap:6px"></div></div>`).join('');
+  function fin(){$('#nR').textContent=5;$('#nI').textContent=15;$('#nF').textContent='15 ÷ 5 = 3'}
+  function run(){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches){per.forEach((n,i)=>{const p=$('#pp'+i);p.classList.add('seen');p.querySelector('.chips').innerHTML='<i class="chip"></i>'.repeat(n)});fin();return}
+    $$('.pers').forEach(p=>{p.classList.remove('seen');p.querySelector('.chips').innerHTML=''});
+    $('#nR').textContent=0;$('#nI').textContent=0;$('#nF').textContent='?';
+    const seq=[];for(let r=0;r<5;r++)per.forEach((n,i)=>{if(n>r)seq.push(i)});
+    let R=0,I=0;
+    seq.forEach((i,k)=>later(()=>{const p=$('#pp'+i);if(!p.classList.contains('seen')){p.classList.add('seen');$('#nR').textContent=++R}
+      p.querySelector('.chips').insertAdjacentHTML('beforeend','<i class="chip"></i>');$('#nI').textContent=++I;
+      if(I===15)later(()=>{$('#nF').textContent='15 ÷ 5 = 3'},500)},1100+k*260));
+  }
+  enter.s8=run;$('#replay8').onclick=()=>{timers.forEach(clearTimeout);timers=[];run()};
+})();
+
+/* 10 · KPI dictionary */
+(function(){
+  const G=[['მიწვდომა',[['Reach','ადამიანების რაოდენობა, რომლებმაც რეკლამა ერთხელ მაინც ნახეს.'],['Impressions','რეკლამის ჩვენების საერთო რაოდენობა, ანუ რამდენჯერ გამოჩნდა რეკლამა მომხმარებლის ეკრანზე.'],['Frequency','საშუალო მაჩვენებელი, რამდენჯერ იხილა ერთმა მომხმარებელმა რეკლამა. Frequency = Impressions ÷ Reach'],['Cost per 1,000 Accounts Center accounts reached','საშუალო თანხა, რომელიც იხარჯება, რომ მივწვდეთ 1,000 უნიკალურ მომხმარებელს.']]],
+  ['კლიკები',[['Clicks','ყველა კლიკი რეკლამაზე (Ads Manager-ში Clicks (all)): ბმულზე, პროფილზე, რეაქციაზე, ფოტოს გადიდებაზე და „See more“-ზე.'],['Link Click','კლიკი რეკლამის ბმულზე, რომელიც მომხმარებელს დანიშნულების ადგილზე გადაიყვანს: ვებსაიტზე, Instant Form-ზე, Messenger-ში, WhatsApp-ში, ზარზე ან აპლიკაციების მაღაზიაში.'],['Cost per Click (CPC)','ერთი კლიკის საშუალო ხარჯი.'],['CTR (Click-Through Rate)','კლიკების პროცენტი ჩვენებებიდან: CTR = Clicks ÷ Impressions × 100. Meta აჩვენებს CTR (all)-ს და CTR (link click-through rate)-ს.']]],
+  ['შეტყობინებები',[['Messaging conversations started','რამდენი ახალი საუბარი დაიწყო რეკლამის შემდეგ. საუბარი ითვლება, როცა ადამიანი პირველად წერს ან 7 დღის სიჩუმის შემდეგ ისევ წერს. ერთი ადამიანის 10 მესიჯი 1 საუბარია.'],['Cost per messaging conversations started','ახალი შემოსული ერთი შეტყობინების ფასი. „Cost per Message“ ცალკე სვეტად Ads Manager-ში არ არის, ეს იგივეა.']]],
+  ['ვიდეო',[['Video plays at 50%','რამდენჯერ ჩაირთო ვიდეო მისი ხანგრძლივობის მინიმუმ 50%-მდე. ითვლება ჩართვები და არა ადამიანები: ხელახლა ყურებაც და 50%-მდე გადახვევაც შედის.'],['Cost per 50% Video View','Ads Manager-ში ასეთი სვეტი არ არის, ხელით ითვლება: Amount spent ÷ Video plays at 50%. სტანდარტული მეტრიკაა Cost per ThruPlay (ვიდეო ბოლომდე ან მინიმუმ 15 წამი ნახეს).'],['Video plays at 95%','რამდენჯერ ჩაირთო ვიდეო მისი ხანგრძლივობის მინიმუმ 95%-მდე. ითვლება ჩართვები და არა ადამიანები.'],['Cost per 95% Video View','Ads Manager-ში ასეთი სვეტი არ არის, ხელით ითვლება: Amount spent ÷ Video plays at 95%.']]],
+  ['ჩართულობა',[['Engagement Rate','Ads Manager-ში ასეთი სვეტი არ არის, ხელით ითვლება: Post engagements ÷ Impressions × 100. Post engagement-ში შედის მოწონება, კომენტარი, გაზიარება, შენახვა, ბმულზე კლიკი, ფოტოს ნახვა და ვიდეოს 3-წამიანი ჩართვა.'],['Cost per Engagement','საშუალო თანხა, რომელიც იხარჯება თითო ინტერაქციაზე.']]],
+  ['შედეგი',[['Conversion','რეგისტრაცია, დარეკვა, ყიდვა ან სხვა მნიშვნელოვანი აქტივობა.'],['Cost per Conversion','საშუალო თანხა, რომელიც იხარჯება თითო გაყიდვაზე, რეგისტრაციაზე, ზარზე ან სხვა მნიშვნელოვან აქტივობაზე.'],['Purchase Conversion Value','იმ გაყიდვების მთლიანი ღირებულება, რომლებიც მიღებულია რეკლამის საშუალებით.'],['ROAS (Return on Ad Spend)','ROAS = Purchase conversion value ÷ Amount spent. მაგალითად, 3.0 ნიშნავს, რომ $1-ზე $3 შემოსავალი მოვიდა.']]]];
+  const tabs=$('#ktabs'),grid=$('#kgrid');
+  tabs.innerHTML=G.map((g,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" data-t="${i}">${g[0]} · ${g[1].length}</button>`).join('');
+  function sel(i){$$('.tab').forEach((t,k)=>t.setAttribute('aria-selected',k===i));
+    grid.innerHTML=G[i][1].map((c,k)=>`<div class="kc" style="--i:${k}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join('');window.wrapTerms&&wrapTerms(grid)}
+  $$('.tab').forEach(t=>t.onclick=()=>sel(+t.dataset.t));sel(0);enter.s10=()=>sel(+($('.tab[aria-selected=true]')?.dataset.t||0));
+})();
+
+/* 11 · quiz */
+(function(){
+  const Q=[
+  {q:'რეკლამა ნახა 2,000 ადამიანმა და ის სულ 6,000-ჯერ გამოჩნდა. რა არის Frequency?',o:['3','0.33','4,000','8,000'],e:'Frequency = Impressions ÷ Reach = 6,000 ÷ 2,000 = 3'},
+  {q:'რომელი მაჩვენებელი ითვლის ადამიანებს და არა ჩვენებებს?',o:['Reach','Impressions','Clicks','CTR'],e:'Reach არის ადამიანების რაოდენობა, რომლებმაც რეკლამა ერთხელ მაინც ნახეს. Impressions ითვლის ყველა ჩვენებას.'},
+  {q:'10,000 ჩვენებაზე რეკლამამ 200 კლიკი მიიღო. რა არის CTR?',o:['2%','0.2%','20%','50%'],e:'CTR = Clicks ÷ Impressions × 100 = 200 ÷ 10,000 × 100 = 2%'},
+  {q:'ერთმა ადამიანმა რეკლამის შემდეგ 10 მესიჯი მოგვწერა. რამდენი Messaging conversation started დაითვლება?',o:['1','10','5','0'],e:'ერთი ადამიანის 10 მესიჯი 1 საუბარია.'},
+  {q:'რომელი კლიკი გადაიყვანს მომხმარებელს ვებსაიტზე, Messenger-ში ან WhatsApp-ში?',o:['Link Click','Clicks (all)','Impressions','Post engagement'],e:'Link Click არის კლიკი რეკლამის ბმულზე, რომელიც მომხმარებელს დანიშნულების ადგილზე გადაიყვანს. Clicks (all)-ში რეაქციაზე და „See more“-ზე კლიკებიც შედის.'},
+  {q:'ROAS 3.0 რას ნიშნავს?',o:['$1-ზე $3 შემოსავალი მოვიდა','რეკლამა 3-ჯერ გამოჩნდა','მომხმარებლების 3%-მა დააკლიკა','ერთი კლიკი $3 ღირს'],e:'ROAS = Purchase conversion value ÷ Amount spent. 3.0 ნიშნავს, რომ $1-ზე $3 შემოსავალი მოვიდა.'}];
+  let qi=0,score=0;
+  function ask(){const q=Q[qi];$('#qnum').textContent='კითხვა '+(qi+1)+' / '+Q.length;$('#qq').textContent=q.q;$('#qexp').textContent='';$('#qexp').style.visibility='hidden';$('#qnext').hidden=true;
+    const ord=q.o.map((t,i)=>[t,i===0]).sort(()=>Math.random()-.5);
+    $('#qopts').innerHTML=ord.map(o=>`<button class="qo" data-ok="${o[1]}">${o[0]}</button>`).join('');
+    $$('.qo').forEach(b=>b.onclick=()=>{const ok=b.dataset.ok==='true';$$('.qo').forEach(x=>{x.disabled=true;if(x.dataset.ok==='true')x.classList.add('good')});
+      if(ok)score++;else b.classList.add('wrong');$('#qscore').textContent='სწორი: '+score;
+      $('#qexp').style.visibility='visible';$('#qexp').textContent=(ok?'სწორია. ':'არასწორია. ')+q.e;$('#qnext').hidden=false;$('#qnext').textContent=qi<Q.length-1?'შემდეგი კითხვა':'შედეგი';$('#qnext').focus()})}
+  function reset(){qi=0;score=0;$('#qscore').textContent='სწორი: 0';$('#qbox').hidden=true;$('#qstart').hidden=false;$('#qstart h2').textContent='Quiz time!';$('#qstart div').textContent='6 კითხვა KPI-ებზე';$('#qgo').textContent='დაწყება'}
+  $('#qgo').onclick=()=>{qi=0;score=0;$('#qscore').textContent='სწორი: 0';$('#qstart').hidden=true;$('#qbox').hidden=false;ask()};
+  $('#qnext').onclick=()=>{if(qi<Q.length-1){qi++;ask()}else{$('#qbox').hidden=true;$('#qstart').hidden=false;$('#qstart h2').textContent=score+' / '+Q.length;$('#qstart div').textContent=score===Q.length?'ყველა პასუხი სწორია!':'სწორი პასუხები '+Q.length+' კითხვიდან';$('#qgo').textContent='თავიდან'}};
+  reset();
+})();
+
+/* 2 · detail panels */
+(function(){
+  const li=(a,c)=>a.map(t=>`<li><i>${c}</i><span>${t}</span></li>`).join('');
+  const pc=(intro,p,m)=>`<div>${intro}</div><div class="pc"><ul class="pl"><h3>პლუსები</h3>${li(p,'+')}</ul><ul class="mi"><h3>მინუსები</h3>${li(m,'−')}</ul></div>`;
+  const P={
+  org:['ორგანული შედეგები',pc('კონტენტი, რომელსაც გვერდი უფასოდ აქვეყნებს (პოსტი, Reel, Story). ვის აჩვენოს, ალგორითმი თვითონ წყვეტს.',
+    ['ჩვენებაში ფულს არ იხდი','აშენებს ნდობას და ერთგულ აუდიტორიას','კონტენტი პროფილზე რჩება და დროთა განმავლობაში გროვდება','გაჩვენებს, რა მოსწონს აუდიტორიას, სანამ ბიუჯეტს დახარჯავ'],
+    ['ნელია: შედეგს დრო და რეგულარულობა სჭირდება','მოცვა შეზღუდულია და ალგორითმზეა დამოკიდებული','ვერ ირჩევ, ზუსტად ვინ ნახავს','უფასო არ ნიშნავს იაფს: დრო და კონტენტის შექმნა ღირს'])],
+  paid:['რეკლამა',pc('იხდი იმაში, რომ Meta-მ შენი რეკლამა შენთვის საჭირო აუდიტორიას აჩვენოს.',
+    ['სწრაფია: ჩვენება რეკლამის დამტკიცებისთანავე იწყება','ირჩევ აუდიტორიას, ადგილს და მიზანს','ბიუჯეტის ზრდით მოცვაც იზრდება','ყველაფერი იზომება KPI-ებით'],
+    ['ფული ღირს: ბიუჯეტი გაჩერდება და ჩვენებაც ჩერდება','ტესტირება სჭირდება: სუსტი კრეატივი ბიუჯეტს წვავს','ერთი და იგივე რეკლამა ბეზრდება (Frequency იზრდება)','კონკურენცია აუქციონში ფასს ზრდის'])],
+  cmp:['ორგანული vs რეკლამა','<div class="ct">'+[['','ორგანული','რეკლამა'],['ფასი','დრო და კონტენტის შექმნა','ბიუჯეტი და კონტენტის შექმნა'],['სიჩქარე','ნელა, თანდათან','სწრაფად'],['ვინ ხედავს','ძირითადად გამომწერები, დანარჩენს ალგორითმი წყვეტს','ვისაც შენ აირჩევ'],['რამდენ ხანს მუშაობს','კონტენტი პროფილზე რჩება','სანამ ბიუჯეტია'],['კონტროლი','მცირე','დიდი: აუდიტორია, ადგილი, მიზანი, ბიუჯეტი'],['საუკეთესოა, როცა','ნდობის და აუდიტორიის აშენება გინდა','სწრაფი და გაზომვადი შედეგი გჭირდება']].map((r,i)=>i?`<div class="l">${r[0]}</div><div class="o">${r[1]}</div><div class="a">${r[2]}</div>`:`<div class="h"></div><div class="h">${r[1]}</div><div class="h">${r[2]}</div>`).join('')+'</div><div>საუკეთესო შედეგს ორივე ერთად იძლევა.</div>'],
+  link:['როგორ უკავშირდება ორგანული და რეკლამა','<div class="lk"><div><h3>Andromeda</h3>Meta-ს სისტემა, რომელიც რეკლამის ჩვენების პირველ ეტაპზე მუშაობს: ათობით მილიონი რეკლამიდან კონკრეტული ადამიანისთვის რამდენიმე ათას შესაფერის კანდიდატს არჩევს.</div><div><h3>რას ნიშნავს ეს</h3>რასაც ადამიანი ორგანულად უყურებს და რაზეც რეაგირებს, გავლენას ახდენს იმაზე, რომელ რეკლამას ნახავს. ორგანული და ფასიანი ცალ-ცალკე სამყარო აღარ არის.</div><div><h3>GEM</h3>Meta-ს მოდელი, რომელიც რეკლამების შერჩევას აუმჯობესებს. სწავლობს იმაზე, თუ როგორ ურთიერთობს ადამიანი როგორც რეკლამებთან, ისე ორგანულ კონტენტთან.</div><div><h3>პრაქტიკაში</h3>ორგანულად გამოცადე, რა მუშაობს, და საუკეთესო პოსტი რეკლამად აქციე. რეკლამით მოსული ადამიანი პროფილს ათვალიერებს: იქ ორგანული კონტენტი ნდობას ამყარებს.</div><div class="full">ფრთხილად: ხშირად ამბობენ, რომ აქტიური ორგანული გვერდი რეკლამას აიაფებს. Meta-ს ეს პირდაპირ არ დაუდასტურებია.<div class="src">წყარო: Engineering at Meta, 2024-2026</div></div></div>']};
+  const modal=$('#modal');let opener=null;
+  function open(k,el){if(!P[k])return;opener=el;$('#mtitle').textContent=P[k][0];$('#mbody').innerHTML=P[k][1];window.wrapTerms&&wrapTerms($('#mbody'));modal.hidden=false;$('#mclose').focus()}
+  function close(){if(modal.hidden)return;modal.hidden=true;window.hideTip&&hideTip();opener&&opener.focus&&opener.focus();opener=null}
+  window.closeModal=close;
+  $$('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open,b)));
+  $('#mclose').onclick=close;modal.addEventListener('click',e=>{if(e.target===modal)close()});
+  addEventListener('keydown',e=>{
+    if(!modal.hidden){if(['Escape','ArrowLeft','ArrowRight','PageUp','PageDown'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();close()}else if(e.key===' '&&!e.target.closest('button'))e.stopImmediatePropagation();return}
+    const t=e.target.closest&&e.target.closest('div[data-open]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopImmediatePropagation();open(t.dataset.open,t)}
+  },true);
+})();
+
+/* hover definitions */
+(function(){
+  const D={
+  'KPI':'Key Performance Indicator, ძირითადი შესრულების ინდიკატორი.',
+  'Reach':'ადამიანების რაოდენობა, რომლებმაც რეკლამა ერთხელ მაინც ნახეს.',
+  'Impressions':'რეკლამის ჩვენების საერთო რაოდენობა, ანუ რამდენჯერ გამოჩნდა რეკლამა მომხმარებლის ეკრანზე.',
+  'Frequency':'საშუალოდ რამდენჯერ იხილა ერთმა მომხმარებელმა რეკლამა. Frequency = Impressions ÷ Reach',
+  'Clicks':'ყველა კლიკი რეკლამაზე: ბმულზე, პროფილზე, რეაქციაზე, ფოტოს გადიდებაზე და „See more“-ზე.',
+  'Link Click':'კლიკი რეკლამის ბმულზე, რომელიც მომხმარებელს დანიშნულების ადგილზე გადაიყვანს: ვებსაიტზე, Instant Form-ზე, Messenger-ში, WhatsApp-ში, ზარზე ან აპლიკაციების მაღაზიაში.',
+  'CPC':'Cost per Click: ერთი კლიკის საშუალო ხარჯი.',
+  'CTR':'Click-Through Rate: კლიკების პროცენტი ჩვენებებიდან. CTR = Clicks ÷ Impressions × 100',
+  'ROAS':'Return on Ad Spend: რეკლამაზე დახარჯული თანხის მიმართ მიღებული შემოსავალი. ROAS = Purchase conversion value ÷ Amount spent',
+  'Conversion':'რეგისტრაცია, დარეკვა, ყიდვა ან სხვა მნიშვნელოვანი აქტივობა.',
+  'Messaging conversations started':'რამდენი ახალი საუბარი დაიწყო რეკლამის შემდეგ. ერთი ადამიანის 10 მესიჯი 1 საუბარია.',
+  'ThruPlay':'ვიდეო ბოლომდე ან მინიმუმ 15 წამი ნახეს.',
+  'Post engagements':'მოწონება, კომენტარი, გაზიარება, შენახვა, ბმულზე კლიკი, ფოტოს ნახვა და ვიდეოს 3-წამიანი ჩართვა.',
+  'Purchase conversion value':'იმ გაყიდვების მთლიანი ღირებულება, რომლებიც მიღებულია რეკლამის საშუალებით.',
+  'Amount spent':'რეკლამაზე დახარჯული თანხა.',
+  'Ads Manager':'Meta-ს სარეკლამო კაბინეტი, სადაც კამპანიები იქმნება და მათი შედეგები ჩანს.',
+  'Meta Business Manager':'ინსტრუმენტი, რომლითაც ბიზნესები და მარკეტერები Facebook და Instagram-ის მარკეტინგულ აქტივობებს ერთ სივრცეში მართავენ.',
+  'Business Portfolio':'ბიზნეს პორტფოლიო: ცენტრალური ჰაბი ყველა ბიზნეს აქტივისთვის.',
+  'Ad Account':'სარეკლამო ანგარიში: გადახდები, თანამშრომელთა წვდომის კონტროლი, ა.შ.',
+  'Campaign':'კამპანია: რეკლამირების მიზანი.',
+  'Ad Set':'რეკლამის ჯგუფი: აუდიტორია და განთავსების ადგილი.',
+  'Ad':'რეკლამა: კრეატიული მასალა, რომელსაც ხედავს მომხმარებელი.'};
+  const A={'Clicks (all)':'Clicks','Link clicks':'Link Click','Link Clicks':'Link Click','Cost per Click':'CPC','Click-Through Rate':'CTR','Business Manager':'Meta Business Manager','Ad Accounts':'Ad Account','Campaigns':'Campaign','Ad Sets':'Ad Set','Ads':'Ad','Purchase Conversion Value':'Purchase conversion value','Conversions':'Conversion'};
+  const keys=[...Object.keys(D),...Object.keys(A)].sort((a,b)=>b.length-a.length);
+  const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp('(?<![A-Za-z])('+keys.map(esc).join('|')+')(?![A-Za-z])','g');
+  const SKIP='.nav,#s4 .nest,#s6,#s11,.kc b,.stat b,.term,#tip,#ctl,script,style';
+  const key=m=>D[m]?m:A[m];
+  function wrap(root){
+    const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)||n.parentElement.closest('svg')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+    nodes.forEach(n=>{re.lastIndex=0;if(!re.test(n.nodeValue))return;re.lastIndex=0;
+      const f=document.createDocumentFragment();let last=0,m;const t=n.nodeValue;
+      while((m=re.exec(t))){f.append(t.slice(last,m.index));const sp=document.createElement('span');sp.className='term';sp.tabIndex=0;sp.dataset.k=key(m[1]);sp.textContent=m[1];f.append(sp);last=m.index+m[1].length}
+      f.append(t.slice(last));n.replaceWith(f)});
+    root.querySelectorAll('svg text').forEach(t=>{re.lastIndex=0;const m=re.exec(t.textContent);if(m&&!t.closest(SKIP)){t.classList.add('term');t.dataset.k=key(m[1])}});
+  }
+  const tip=$('#tip');
+  function showTip(el){const k=el.dataset.k;if(!D[k])return;tip.innerHTML='<b></b><span></span>';tip.firstChild.textContent=k;tip.lastChild.textContent=D[k];
+    const r=el.getBoundingClientRect(),S=stage.getBoundingClientRect(),sc=S.width/1280;
+    const x=Math.max(240,Math.min(1040,(r.left+r.width/2-S.left)/sc));let y=(r.bottom-S.top)/sc+12;
+    tip.style.left=x+'px';tip.style.top=y+'px';
+    if(y+tip.offsetHeight>650)tip.style.top=Math.max(8,(r.top-S.top)/sc-12-tip.offsetHeight)+'px';
+    tip.classList.add('show')}
+  const hideTip=()=>tip.classList.remove('show');
+  stage.addEventListener('mouseover',e=>{const t=e.target.closest('.term');t?showTip(t):hideTip()});
+  stage.addEventListener('focusin',e=>{const t=e.target.closest('.term');if(t)showTip(t)});
+  stage.addEventListener('focusout',hideTip);
+  stage.addEventListener('mouseleave',hideTip);
+  const big=$('#s7 .big');big.classList.add('term');big.style.textDecoration='none';big.dataset.k='KPI';big.tabIndex=0;
+  wrap(stage);window.wrapTerms=wrap;window.hideTip=hideTip;
+})();
+enter.sum=()=>{const red=matchMedia('(prefers-reduced-motion: reduce)').matches;$$('#sum .cn').forEach(e=>{const n=+e.dataset.n;if(red){e.textContent=n;return}e.textContent=0;for(let k=1;k<=n;k++)later(()=>{e.textContent=k},500+k*1000/n)})};
+const boot=d=>show(d&&d.i|0||0);
+window.claude?.hot?.snapshot?.(()=>({i:cur}));
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+</script>
+</body>
+</html>
